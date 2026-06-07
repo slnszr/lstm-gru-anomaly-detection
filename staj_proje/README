@@ -1,0 +1,122 @@
+# 📈 Stock Market Anomaly Detection System
+
+Unsupervised deep learning ile hisse senedi anomali tespiti. LSTM ve GRU Autoencoder modellerini karşılaştırmalı olarak çalıştıran interaktif bir Streamlit web uygulaması.
+
+
+## 🎯 Proje Özeti
+
+Bu proje, Apple (AAPL) hisse senedi verisi üzerinde **reconstruction error** tabanlı anomali tespiti yapmaktadır. Model, yalnızca normal verilerle eğitilir; anomali günlerinde reconstruction error eşik değerini aştığında alarm üretir.
+
+> Built an unsupervised stock market anomaly detection system using LSTM and GRU Autoencoders in PyTorch, featuring 14 technical indicators and deployed as an interactive Streamlit web app.
+
+
+## 🏗️ Mimari
+
+staj_proje/
+├── data/
+│   └── HistoricalQuotes.csv
+├── src/
+│   ├── data_loader.py      # Veri yükleme & temizleme
+│   ├── features.py         # Teknik indikatörler
+│   ├── model.py            # LSTM & GRU Autoencoder
+│   ├── detector.py         # Pipeline & karşılaştırma
+│   └── visualizer.py       # Grafik & görselleştirme
+├── app.py                  # Streamlit web arayüzü
+└── requirements.txt
+
+## 🧠 Modeller
+
+### LSTM Autoencoder
+- Encoder → Bottleneck → Decoder mimarisi
+- Dropout regularization
+- Gradient clipping
+- Learning rate scheduler
+
+### GRU Autoencoder
+- LSTM ile aynı mimari, GRU katmanları ile
+- Daha düşük MSE
+- Daha az parametre
+
+### Karşılaştırma Sonuçları
+
+| Metrik         | LSTM     | GRU     |
+|----------------|----------|---------|
+| Ortalama MSE   | 0.003481 | 0.003107|
+| Anomali Sayısı | 133      | 133     |
+| Eğitim Süresi  | 29.2s    | 48.4s   |
+
+🥇 Kazanan: GRU — daha düşük MSE ile daha doğru anomali tespiti.
+
+
+## 📊 Teknik İndikatörler (14 Feature)
+
+| İndikatör        | Açıklama                              |
+|------------------|---------------------------------------|
+| RSI              | Relative Strength Index — momentum    |
+| MACD             | Moving Average Convergence Divergence |
+| MACD Signal      | MACD sinyal çizgisi                   |  
+| MACD Hist        | MACD histogramı                       |  
+| Bollinger Upper  | Üst band                              |
+| Bollinger Lower  | Alt band                              |
+| Bollinger Width  | Band genişliği                        |
+| Volume Ratio     | Hacim oranı                           |
+| Daily Return     | Günlük getiri                         |
+| High-Low Range   | Gün içi fiyat aralığı                 |
+| Close-Open Range | Açılış-kapanış farkı                  |
+
+
+## 🔍 Tespit Edilen Anomaliler
+
+| Dönem             | Olay                      |
+|-------------------|---------------------------|
+| Mayıs 2010        | Flash Crash               |
+| Kasım-Aralık 2018 | Apple iPhone satış krizi  |
+| Ocak 2019         | Krizin devamı             |
+| Mayıs 2019        | ABD-Çin ticaret savaşı    |
+| Şubat 2020        | COVID-19 crash            |
+
+
+
+## 🚀 Kurulum & Çalıştırma
+
+### Gereksinimler
+
+pip3 install -r requirements.txt
+
+### Veri
+
+[Kaggle - Apple AAPL Historical Stock Data](https://www.kaggle.com/datasets/tarunpaparaju/apple-aapl-historical-stock-data) adresinden `HistoricalQuotes.csv` indir, `data/` klasörüne koy.
+
+### Uygulamayı Başlat
+
+python3 -m streamlit run app.py
+
+Tarayıcıda `http://localhost:8501` adresine git.
+
+
+## 🖥️ Uygulama Özellikleri
+
+- 📂 Drag & drop CSV yükleme
+- ⚙️ Ayarlanabilir hyperparameter'lar
+- 🔄 Tek model veya LSTM vs GRU karşılaştırma modu
+- 📈 Fiyat & anomali grafiği
+- 📉 Reconstruction error grafiği
+- 📊 RSI, MACD, Bollinger Bands görselleştirme
+- 🏋️ Eğitim loss eğrisi
+- ⬇️ Anomali listesi CSV export
+
+
+## 🛠️ Teknolojiler
+
+- Python 3.9
+- PyTorch — LSTM & GRU Autoencoder
+- Pandas — Veri işleme
+- Scikit-learn — Normalizasyon
+- Matplotlib — Görselleştirme
+- Streamlit — Web arayüzü
+
+
+## 👩‍💻 Geliştirici
+
+Selin Sezer 
+Microsoft AI Innovators Summer Internship Program 2026
